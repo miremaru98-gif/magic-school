@@ -107,6 +107,6 @@ export class TitleScene extends Phaser.Scene {
 
   private goNext() {
     this.cameras.main.fadeOut(300, 11, 15, 36);
-    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Placeholder'));
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('PracticeMenu'));
   }
 }
