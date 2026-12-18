@@ -11,7 +11,7 @@ export interface Tuning {
 }
 
 export const DEFAULT_TUNING: Tuning = {
-  timeLimit: 6,
+  timeLimit: 5,
   failRule: 'skip',
   comboStep: 0.1,
   orbRegen: 2,
