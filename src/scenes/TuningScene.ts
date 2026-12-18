@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
-import { BASE_W, BASE_H, COLORS, FONT } from '../config';
+import { BASE_W, BASE_H, COLORS } from '../config';
 import { DEFAULT_TUNING, loadTuning, saveTuning, Tuning } from '../battle/tuning';
-import { Button, text } from '../ui/widgets';
+import { Button, panel, text } from '../ui/widgets';
+import { INK } from '../gfx/ui';
 
 interface Row {
   label: string;
@@ -51,22 +52,24 @@ export class TuningScene extends Phaser.Scene {
 
   create() {
     const t = loadTuning();
-    this.add.rectangle(0, 0, BASE_W, BASE_H, 0x070a1a, 0.94).setOrigin(0).setInteractive();
-    this.add.text(BASE_W / 2, 10, '수치 조정', { fontFamily: FONT, fontSize: '12px', color: COLORS.text }).setOrigin(0.5, 0);
-    text(this, BASE_W / 2, 26, '바꾼 값은 이 기기에 저장돼요', COLORS.textDim).setOrigin(0.5, 0);
+    this.add.rectangle(0, 0, BASE_W, BASE_H, 0x000000, 0.7).setOrigin(0).setInteractive();
+    panel(this, 16, 40, 328, 560, 'ui_parch');
+    text(this, BASE_W / 2, 60, '수치 조정', INK, 'title').setOrigin(0.5, 0);
+    text(this, BASE_W / 2, 84, '바꾼 값은 이 기기에 저장돼요', COLORS.inkDim, 'small').setOrigin(0.5, 0);
 
     const vals: Phaser.GameObjects.Text[] = [];
     const refresh = () => ROWS.forEach((r, i) => vals[i].setText(r.show(t)));
     ROWS.forEach((r, i) => {
-      const y = 48 + i * 30;
-      text(this, 8, y + 5, r.label);
-      new Button(this, 74, y, 20, 20, '-', () => {
+      const y = 112 + i * 52;
+      text(this, 36, y + 11, r.label, INK);
+      new Button(this, 140, y, 36, 34, '－', () => {
         r.dec(t);
         saveTuning(t);
         refresh();
       });
-      vals.push(text(this, 127, y + 5, '').setOrigin(0.5, 0));
-      new Button(this, 158, y, 20, 20, '+', () => {
+      panel(this, 182, y, 104, 34, 'ui_ink');
+      vals.push(text(this, 234, y + 10, '', COLORS.text).setOrigin(0.5, 0));
+      new Button(this, 292, y, 36, 34, '＋', () => {
         r.inc(t);
         saveTuning(t);
         refresh();
@@ -74,14 +77,14 @@ export class TuningScene extends Phaser.Scene {
     });
     refresh();
 
-    new Button(this, 10, 268, 76, 24, '기본값', () => {
+    new Button(this, 40, 540, 130, 40, '기본값', () => {
       Object.assign(t, DEFAULT_TUNING);
       saveTuning(t);
       refresh();
     });
-    new Button(this, 94, 268, 76, 24, '닫기', () => {
+    new Button(this, 190, 540, 130, 40, '닫기', () => {
       this.scene.stop();
       this.scene.resume(this.from);
-    }, 0x2f3d8a);
+    });
   }
 }

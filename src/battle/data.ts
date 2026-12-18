@@ -69,7 +69,7 @@ export interface Monster {
   element: Element;
   hp: number;
   sprite: string;
-  scale: number;
+  bg: string; // 전투 배경
   boss?: boolean;
   pattern: Intent[];
   drops: string[];
@@ -82,7 +82,7 @@ export const MONSTERS: Monster[] = [
     element: 'none',
     hp: 60,
     sprite: 'scarecrow',
-    scale: 3,
+    bg: 'bg_yard',
     pattern: [{ kind: 'idle', label: '가만히 있다', power: 0 }],
     drops: [],
   },
@@ -92,7 +92,7 @@ export const MONSTERS: Monster[] = [
     element: 'plant',
     hp: 40,
     sprite: 'slime',
-    scale: 3,
+    bg: 'bg_forest',
     pattern: [
       { kind: 'attack', label: '몸통 박치기', power: 3 },
       { kind: 'attack', label: '몸통 박치기', power: 3 },
@@ -106,7 +106,7 @@ export const MONSTERS: Monster[] = [
     element: 'fire',
     hp: 45,
     sprite: 'lizard',
-    scale: 3,
+    bg: 'bg_forest',
     pattern: [
       { kind: 'attack', label: '할퀴기', power: 4 },
       { kind: 'attack', label: '할퀴기', power: 4 },
@@ -119,8 +119,8 @@ export const MONSTERS: Monster[] = [
     name: '큰 이끼 젤리',
     element: 'plant',
     hp: 120,
-    sprite: 'slime',
-    scale: 5,
+    sprite: 'bigslime',
+    bg: 'bg_forest_dusk',
     boss: true,
     pattern: [
       { kind: 'attack', label: '몸통 박치기', power: 5 },

@@ -1,23 +1,25 @@
-// 기준 해상도: 세로 180×320. 화면에 맞춰 정수배로만 확대해 도트가 뭉개지지 않게 한다.
-export const BASE_W = 180;
-export const BASE_H = 320;
+// 기준 해상도: 세로 360×640. 기기의 실제 픽셀 기준 정수배로만 확대해 도트가 뭉개지지 않게 한다.
+export const BASE_W = 360;
+export const BASE_H = 640;
 
 export const FONT = 'Galmuri11';
 export const FONT_SMALL = 'Galmuri9';
+export const FONT_TITLE = 'Galmuri14';
 
 export const COLORS = {
-  night: 0x0b0f24,
-  sky: 0x161b3d,
-  lake: 0x1c2f5e,
-  lakeLight: 0x3c5fa8,
-  star: 0xfff2b3,
-  tower: 0x0e1230,
-  window: 0xffcf6e,
-  text: '#f4efe1',
-  textDim: '#8a90b8',
+  night: 0x0b0a16,
+  text: '#f4ead0',
+  textDim: '#a89a7a',
+  ink: '#3b2412',
+  inkDim: '#7a5a38',
+  gold: '#f0d080',
+  red: '#e0604a',
+  green: '#8ae07a',
 };
 
-export function integerZoom(): number {
-  const z = Math.floor(Math.min(window.innerWidth / BASE_W, window.innerHeight / BASE_H));
-  return Math.max(1, z);
+/** 실제 기기 픽셀 기준 정수 배율 → CSS 확대값 */
+export function deviceZoom(): number {
+  const dpr = window.devicePixelRatio || 1;
+  const z = Math.max(1, Math.floor(Math.min((window.innerWidth * dpr) / BASE_W, (window.innerHeight * dpr) / BASE_H)));
+  return z / dpr;
 }
